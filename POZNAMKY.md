@@ -2,13 +2,8 @@
 
 **Autor:** Tom Pavelek
 **Použitý AI model:** Claude Opus 5.6 (aplikace Claude)
-**Počet promptů:** 3
+**Počet promptů:** 5
 
-## Záznam promptů
-
-1. Zadání projektu (celé znění níže).
-2. Upřesnění: Git repozitář si zakládám sám, AI mi říká jen příkazy.
-3. Žádost o celý kód aplikace.
 
 ## Poznámka k ilustracím
 
