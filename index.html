@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Průvodce Ledovým královstvím</title>
+  <meta name="description" content="Interaktivní průvodce filmem Ledové království (2013): postavy, vztahy, děj a kvíz.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' fill='%2316264a'/%3E%3Cpath d='M1 2l4 3v4L1 6zM9 2L5 5v4l4-3z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+  <a class="preskocit" href="#obsah">Přeskočit na obsah</a>
+
+  <header class="hlavicka">
+    <nav class="menu" aria-label="Hlavní menu">
+      <a href="#postavy">Postavy</a>
+      <a href="#vztahy">Vztahy</a>
+      <a href="#pribeh">Příběh</a>
+      <a href="#kviz">Kvíz</a>
+    </nav>
+    <div class="uvod">
+      <h1>Průvodce Ledovým královstvím</h1>
+      <p>Kdo je kdo v Arendelle, co koho spojuje a jak to celé dopadlo. Nakonec si v kvízu ověříte, kolik si z filmu z roku 2013 pamatujete.</p>
+    </div>
+    <p class="odpocet-nadpis" id="odpocet-nadpis">Do premiéry třetího dílu 24. listopadu 2027 zbývá</p>
+    <!-- Pletený pás s odpočtem kreslí script.js -->
+    <div class="pas" id="pas" role="timer" aria-labelledby="odpocet-nadpis odpocet-text">
+      <svg id="pas-svg" aria-hidden="true"></svg>
+      <div class="pas-popisky" id="pas-popisky" aria-hidden="true"></div>
+      <span class="jen-ctecka" id="odpocet-text"></span>
+    </div>
+  </header>
+
+  <main id="obsah">
+    <section id="postavy" aria-labelledby="h-postavy">
+      <div class="zahlavi">
+        <div>
+          <h2 id="h-postavy">Postavy</h2>
+          <p>Každá postava má vlastní pletený vzor. Kliknutím na kartu otevřete detail.</p>
+        </div>
+        <div class="pole hledani">
+          <label for="hledat">Hledat podle jména</label>
+          <input type="search" id="hledat" placeholder="Např. Elsa" autocomplete="off">
+        </div>
+      </div>
+      <p class="jen-ctecka" id="pocet-postav" role="status"></p>
+      <ul class="karty" id="karty"></ul>
+      <p class="prazdno" id="nic-nenalezeno" hidden></p>
+
+      <form class="panel" id="form-postava" novalidate>
+        <h3>Přidat vlastní postavu</h3>
+        <p>Uloží se do tohoto prohlížeče a vzor se jí uplete podle jména.</p>
+        <div class="radek">
+          <div class="pole">
+            <label for="p-jmeno">Jméno</label>
+            <input id="p-jmeno" maxlength="30" autocomplete="off" aria-describedby="chyba-postava">
+          </div>
+          <div class="pole">
+            <label for="p-role">Role v příběhu</label>
+            <input id="p-role" maxlength="50" autocomplete="off" aria-describedby="chyba-postava">
+          </div>
+          <div class="pole siroke">
+            <label for="p-popis">Krátký popis</label>
+            <textarea id="p-popis" rows="2" maxlength="240" aria-describedby="chyba-postava"></textarea>
+          </div>
+        </div>
+        <p class="chyba" id="chyba-postava" role="alert"></p>
+        <button class="tlacitko" type="submit">Přidat postavu</button>
+      </form>
+    </section>
+
+    <section id="vztahy" aria-labelledby="h-vztahy">
+      <div class="zahlavi">
+        <div>
+          <h2 id="h-vztahy">Vztahy</h2>
+          <p>Vlákna spojují postavy, které k sobě něco mají. Kliknutím na jméno otevřete detail.</p>
+        </div>
+      </div>
+      <div class="vztahy-mrizka">
+        <figure class="mapa">
+          <svg id="mapa" viewBox="0 0 600 520" role="group" aria-label="Mapa vztahů mezi postavami"></svg>
+          <figcaption id="legenda"></figcaption>
+        </figure>
+        <div>
+          <form class="panel" id="form-vztah" novalidate>
+            <h3>Přidat vztah</h3>
+            <div class="radek">
+              <div class="pole">
+                <label for="v-a">První postava</label>
+                <select id="v-a" aria-describedby="chyba-vztah"></select>
+              </div>
+              <div class="pole">
+                <label for="v-b">Druhá postava</label>
+                <select id="v-b" aria-describedby="chyba-vztah"></select>
+              </div>
+              <div class="pole siroke">
+                <label for="v-typ">Typ vztahu</label>
+                <select id="v-typ" aria-describedby="chyba-vztah"></select>
+              </div>
+            </div>
+            <p class="chyba" id="chyba-vztah" role="alert"></p>
+            <button class="tlacitko" type="submit">Přidat vztah</button>
+          </form>
+          <ul class="seznam-vztahu" id="seznam-vztahu"></ul>
+          <button class="tlacitko vedlejsi" type="button" id="obnovit-vztahy">Obnovit vztahy z filmu</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="pribeh" aria-labelledby="h-pribeh">
+      <div class="zahlavi">
+        <div>
+          <h2 id="h-pribeh">Příběh</h2>
+          <p>Pozor, prozrazuje celý děj včetně konce.</p>
+        </div>
+      </div>
+      <div class="kapitoly">
+        <div class="zalozky" id="zalozky" role="tablist" aria-label="Kapitoly příběhu"></div>
+        <div class="kapitola" id="kapitola" role="tabpanel" tabindex="0"></div>
+      </div>
+    </section>
+
+    <section id="kviz" aria-labelledby="h-kviz">
+      <div class="zahlavi">
+        <div>
+          <h2 id="h-kviz">Kvíz</h2>
+          <p>Osm otázek, u každé je správně jedna odpověď.</p>
+        </div>
+      </div>
+      <div class="kviz" id="kviz-obsah"></div>
+    </section>
+  </main>
+
+  <footer class="paticka">
+    <div class="lem" aria-hidden="true"></div>
+    <div class="paticka-text">
+      <p><strong>Tom Pavelek</strong>, 2026</p>
+      <p>Vytvořeno s AI modelem Claude Opus 5.6, přibližný počet promptů: 3</p>
+      <p>Neoficiální školní projekt bez vazby na společnost Disney. Všechny vzory jsou vlastní.</p>
+    </div>
+  </footer>
+
+  <dialog id="detail" aria-labelledby="detail-jmeno"></dialog>
+  <div class="hlaska" id="hlaska" role="status" popover="manual"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
